@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "arxiv-sectionizer"
+version = "0.1.0"
+description = "Extract semantic sections (future work, limitations, conclusion, ...) from arXiv LaTeX sources."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "Daniel Quillan", email = "danielquillanr@gmail.com" }]
+keywords = ["arxiv", "latex", "nlp", "research", "papers", "section", "parser"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Text Processing :: Linguistic",
+    "Topic :: Text Processing :: Markup :: LaTeX",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "build", "twine"]
+
+[project.scripts]
+arxiv-sectionize = "arxiv_sectionizer.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/danielquillanroxas/arxiv-sectionizer"
+Issues = "https://github.com/danielquillanroxas/arxiv-sectionizer/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/arxiv_sectionizer"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
